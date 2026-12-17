@@ -78,6 +78,13 @@ jobs:
       - name: Tauri Android init
         run: yarn tauri android init
 
+      - name: Ensure resource dirs exist
+        run: |
+          mkdir -p src-tauri/resources/pre-install
+          touch src-tauri/resources/pre-install/.gitkeep
+          mkdir -p src-tauri/resources
+          [ -f src-tauri/resources/LICENSE ] || cp LICENSE src-tauri/resources/LICENSE 2>/dev/null || touch src-tauri/resources/LICENSE
+
       - name: Build Android APK
         env:
           IS_CLEAN: "true"
