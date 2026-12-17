@@ -1,0 +1,20 @@
+name: Fetch official Atomic Chat APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe sources
+        run: |
+          for u in \
+            "https://d.apkpure.com/b/APK/chat.atomic.app?version=latest" \
+            "https://d.apkpure.com/b/XAPK/chat.atomic.app?version=latest" \
+            "https://www.apkmirror.com" \
+            "https://apkcube.com/atomic-chat-local-ai-chat/chat.atomic.app/download" \
+            "https://play.google.com/store/apps/details?id=chat.atomic.app"; do
+            echo "=== $u"
+            curl -sIL --max-time 20 -A 'Mozilla/5.0' "$u" 2>&1 | grep -iE '^HTTP|^location:|content-length:|content-type:' | head -6
+          done
