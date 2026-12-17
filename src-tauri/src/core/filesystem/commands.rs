@@ -3,6 +3,7 @@
 use super::helpers::resolve_path;
 use super::models::{DialogOpenOptions, FileStat};
 use crate::core::atomic_core::splash_write::with_splash_write;
+#[cfg(not(target_os = "android"))]
 use rfd::AsyncFileDialog;
 use std::fs;
 use tauri::Runtime;
@@ -559,11 +560,13 @@ pub fn normalize_backend_layout<R: Runtime>(
 /// seemed to do nothing, with no trace anywhere. Nobody dismisses a dialog
 /// faster than it can be drawn, so an empty answer this quick is treated as a
 /// failure.
+#[cfg(not(target_os = "android"))]
 const DIALOG_FAILURE_WINDOW: std::time::Duration = std::time::Duration::from_millis(300);
 
 /// Log one picker call (never its paths) and turn an instantly empty answer
 /// into an error; the frontend's dialog service shows it and still hands its
 /// caller "nothing chosen".
+#[cfg(not(target_os = "android"))]
 pub(super) fn dialog_outcome(
     kind: &str,
     elapsed: std::time::Duration,
@@ -583,6 +586,16 @@ pub(super) fn dialog_outcome(
 }
 
 // rfd native file dialog
+#[cfg(target_os = "android")]
+#[tauri::command]
+pub async fn open_dialog<R: Runtime>(
+    _window: tauri::Window<R>,
+    _options: Option<DialogOpenOptions>,
+) -> Result<Option<serde_json::Value>, String> {
+    Err("Native file dialogs are not available on Android".into())
+}
+
+#[cfg(not(target_os = "android"))]
 #[tauri::command]
 #[cfg_attr(feature = "e2e", allow(unreachable_code, unused_variables, unused_mut))]
 pub async fn open_dialog<R: Runtime>(
@@ -660,6 +673,16 @@ pub async fn open_dialog<R: Runtime>(
     Ok(result.map(|file| serde_json::Value::String(file.path().to_string_lossy().to_string())))
 }
 
+#[cfg(target_os = "android")]
+#[tauri::command]
+pub async fn save_dialog<R: Runtime>(
+    _window: tauri::Window<R>,
+    _options: Option<DialogOpenOptions>,
+) -> Result<Option<String>, String> {
+    Err("Native file dialogs are not available on Android".into())
+}
+
+#[cfg(not(target_os = "android"))]
 #[tauri::command]
 #[cfg_attr(feature = "e2e", allow(unreachable_code, unused_variables, unused_mut))]
 pub async fn save_dialog<R: Runtime>(
