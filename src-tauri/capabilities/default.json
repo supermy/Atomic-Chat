@@ -2,9 +2,14 @@
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
   "description": "enables the default permissions",
-  "windows": ["main", "thread-*"],
+  "windows": [
+    "main",
+    "thread-*"
+  ],
   "remote": {
-    "urls": ["http://*"]
+    "urls": [
+      "http://*"
+    ]
   },
   "permissions": [
     "core:default",
@@ -33,9 +38,6 @@
     "llamacpp:default",
     "llamacpp-upstream:default",
     "atomic-audio:default",
-    "updater:default",
-    "updater:allow-check",
-    "autostart:default",
     {
       "identifier": "http:default",
       "allow": [
@@ -55,7 +57,9 @@
     {
       "identifier": "opener:allow-open-url",
       "description": "opens the default permissions for the core module",
-      "windows": ["*"],
+      "windows": [
+        "*"
+      ],
       "allow": [
         {
           "url": "https://*"
