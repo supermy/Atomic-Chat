@@ -19,11 +19,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Free disk space
-        run: |
-          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/powershell /usr/share/swift /usr/local/lib/android/sdk 2>/dev/null || true
-          df -h
-
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
